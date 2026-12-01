@@ -1,0 +1,12 @@
+CC-CEDICT — Chinese-English dictionary
+======================================
+
+Source: https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+Mirror used: https://github.com/rhcarvalho/cedict
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+         https://creativecommons.org/licenses/by-sa/4.0/
+
+Copyright (c) CC-CEDICT contributors / MDBG. This application redistributes a
+derived, compressed gloss lookup table built from CC-CEDICT. The derived data in
+`app/src/main/assets/translate/*.tsv.gz` remains subject to CC BY-SA 4.0.
+Generation tool: `tools/build_translate_dict.py` (deterministic, re-runnable).
