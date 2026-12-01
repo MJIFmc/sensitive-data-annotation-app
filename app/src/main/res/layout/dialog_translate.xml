@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    v1.1-R16 本地词典翻译结果弹窗（由 MainActivity 用 AlertDialog.Builder.setView 显示）。
+    固定 ID：tv_translate_title（标题）、sv_translate（可滚动容器）、
+            tv_translate_result（译文正文，可选中、保留换行）、tv_translate_note（附注）。
+
+    设计要点：
+    - AlertDialog 会以「全宽、无内边距」方式承载自定义 view（AOSP AlertController），
+      因此水平/垂直内边距全部由本布局自己提供，避免贴边；
+    - sv_translate 固定高度（@dimen/main_translate_result_height），长译文在卡片内滚动，
+      不会把弹窗撑出屏幕；短译文时保持统一的弹窗高度，视觉稳定；
+    - 中性浅色：白底 + 1dp 浅灰描边圆角卡片、深灰字，无任何大面积彩色，符合白平衡要求；
+    - 译文文本不设 singleLine / maxLines / ellipsize，原文换行（\n）与空行原样保留。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="20dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@+id/tv_translate_title"
+        style="@style/MainTranslateTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:text="本地翻译 · 中 → 英（词典直译）" />
+
+    <ScrollView
+        android:id="@+id/sv_translate"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/main_translate_result_height"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/main_card_bg"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls"
+        android:scrollbarStyle="insideOverlay"
+        android:scrollbars="vertical">
+
+        <TextView
+            android:id="@+id/tv_translate_result"
+            style="@style/MainTranslateResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="14dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="12dp"
+            android:textIsSelectable="true"
+            tools:text="Translation of the reading material on this page goes here. 长译文会在卡片内滚动，不会撑出屏幕。" />
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/tv_translate_note"
+        style="@style/MainTranslateNote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/main_translate_note" />
+
+</LinearLayout>

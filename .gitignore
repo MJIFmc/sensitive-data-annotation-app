@@ -1,0 +1,36 @@
+# ---- Android / Gradle 构建产物 ----
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ---- 本机临时文件 ----
+*.log
+.DS_Store
+
+# ---- 签名与密钥（严禁提交）----
+keystore/
+keystore.properties
+*.keystore
+*.jks
+*.p12
+*.pem
+
+# ---- 第三方大模型与生成资产（按 README 的「构建」步骤本地生成）----
+# NMT ONNX 模型（约 216MB）与 tokenizer.json（约 12MB），见 tools/fetch_nmt_models.py
+app/src/main/assets/translate/
+tools/nmt-src/*/tokenizer.json
+# 生成的 vocab.bin / 词典 tsv.gz / fixtures 词表副本
+tools/nmt-fixtures/vocab/
+app/src/test/resources/nmt/
+# CC-CEDICT 原始数据（约 9.9MB，见 tools/build_translate_dict.py --download）
+tools/dict-src/cedict_raw.txt
+
+# ---- 交付物与测试证据（APK 在 GitHub Releases，证据不入库）----
+dist/
+docs/artifacts/

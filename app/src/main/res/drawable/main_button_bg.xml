@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    通用按钮背景（未选中/普通态）：
+      按下   → 深一点的浅灰
+      禁用   → 更浅的底 + 更浅的描边（配合深灰→浅灰文字，清楚表达不可点）
+      默认   → 浅灰底 + 灰色描边
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/colorSurfaceAlt" />
+            <corners android:radius="@dimen/main_button_radius" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/colorDivider" />
+        </shape>
+    </item>
+
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/colorButtonPressed" />
+            <corners android:radius="@dimen/main_button_radius" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/colorButtonBorder" />
+        </shape>
+    </item>
+
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/colorButton" />
+            <corners android:radius="@dimen/main_button_radius" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/colorButtonBorder" />
+        </shape>
+    </item>
+
+</selector>

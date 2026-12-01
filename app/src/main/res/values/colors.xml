@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 白平衡中性色板：大面积区域全部为中性灰/白，仅状态色带轻微色相 -->
+    <color name="colorBackground">#F5F5F5</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorSurfaceAlt">#FAFAFA</color>
+    <color name="colorTextPrimary">#212121</color>
+    <color name="colorTextSecondary">#616161</color>
+    <color name="colorTextHint">#9E9E9E</color>
+    <color name="colorDivider">#E0E0E0</color>
+    <color name="colorButton">#EEEEEE</color>
+    <color name="colorButtonPressed">#E0E0E0</color>
+    <color name="colorButtonBorder">#BDBDBD</color>
+    <color name="colorSelected">#424242</color>
+    <color name="colorSelectedText">#FFFFFF</color>
+
+    <!-- 题目状态色（浅色填充+同色描边/文字，保证整体白平衡） -->
+    <color name="statusComplete">#1E88E5</color>
+    <color name="statusCompleteFill">#E3F2FD</color>
+    <color name="statusPartial">#2E7D32</color>
+    <color name="statusPartialFill">#E8F5E9</color>
+    <color name="statusNone">#C62828</color>
+    <color name="statusNoneFill">#FFEBEE</color>
+    <color name="colorError">#C62828</color>
+</resources>

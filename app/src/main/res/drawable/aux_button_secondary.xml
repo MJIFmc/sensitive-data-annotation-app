@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 次要按钮（选择 CSV）：中性灰底 + 描边，按下加深，禁用变淡。 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/colorSurfaceAlt" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/colorDivider" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/colorButtonPressed" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/colorButtonBorder" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/colorButton" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/colorButtonBorder" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+</selector>

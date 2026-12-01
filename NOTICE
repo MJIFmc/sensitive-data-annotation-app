@@ -1,0 +1,12 @@
+敏感数据标注 APP（Sensitive Data Annotation App）
+Copyright 2026 MJIFmc
+
+本产品包含或派生自第三方作品，详见 THIRD_PARTY_LICENSES.md 与
+app/src/main/assets/translate/NMT-NOTICE.txt（构建时生成）、
+app/src/main/assets/translate/NOTICE.txt（构建时生成）。
+
+第三方组件：
+- Helsinki-NLP/opus-mt-zh-en（CC-BY-4.0）、Helsinki-NLP/opus-mt-en-zh（Apache-2.0），
+  ONNX 量化版本由 Xenova 转换发布。
+- ONNX Runtime（MIT，Microsoft）。
+- CC-CEDICT 汉英词典（CC BY-SA 4.0），用于词典回退翻译。

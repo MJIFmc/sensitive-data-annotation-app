@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    全局主题（dev-ui-main 细化，保持 SPEC §6.1：Theme.Annotation、NoActionBar、白平衡）。
+    colors.xml 由 Lead 所有，这里只引用其中的颜色，不改任何色值。
+-->
+<resources>
+
+    <style name="Theme.Annotation" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- 窗口与大面积背景：中性浅灰，与卡片白色形成层次 -->
+        <item name="android:windowBackground">@color/colorBackground</item>
+        <item name="android:colorBackground">@color/colorBackground</item>
+
+        <!-- 状态栏 / 导航栏与背景同色；浅色背景用深色图标（light bar），避免黑白块割裂 -->
+        <item name="android:statusBarColor">@color/colorBackground</item>
+        <item name="android:navigationBarColor">@color/colorBackground</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <!-- 固定浅色外观，不随系统深色模式反色，保证整体白平衡稳定 -->
+        <item name="android:forceDarkAllowed">false</item>
+
+        <!-- 强调色全部用中性深灰，避免 Material 默认青/蓝色进入界面 -->
+        <item name="android:colorAccent">@color/colorSelected</item>
+        <item name="android:colorPrimary">@color/colorSelected</item>
+        <item name="android:colorPrimaryDark">@color/colorSelected</item>
+        <item name="android:colorControlNormal">@color/colorTextSecondary</item>
+        <item name="android:colorControlHighlight">@color/main_control_highlight</item>
+        <item name="android:colorEdgeEffect">@color/colorButtonBorder</item>
+
+        <item name="android:textColorPrimary">@color/colorTextPrimary</item>
+        <item name="android:textColorSecondary">@color/colorTextSecondary</item>
+        <item name="android:windowNoTitle">true</item>
+
+        <!-- 导出结果等 AlertDialog 使用中性主题（深灰按钮 + 深灰文字，无彩色） -->
+        <item name="android:alertDialogTheme">@style/Theme.Annotation.Dialog</item>
+    </style>
+
+    <!-- 中性化对话框：白底、深灰文字、深灰按钮 -->
+    <style name="Theme.Annotation.Dialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/colorSelected</item>
+        <item name="android:colorPrimary">@color/colorSelected</item>
+        <item name="android:colorPrimaryDark">@color/colorSelected</item>
+        <item name="android:textColorPrimary">@color/colorTextPrimary</item>
+        <item name="android:textColorSecondary">@color/colorTextSecondary</item>
+        <item name="android:colorControlHighlight">@color/main_control_highlight</item>
+    </style>
+
+</resources>

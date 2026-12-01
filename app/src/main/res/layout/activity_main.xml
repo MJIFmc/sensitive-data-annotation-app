@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    问卷主页（SPEC §6.3 固定 ID 契约；v1.1-R16 顶栏新增 翻译 / 更多）。
+    结构：固定顶栏（页码列 | 翻译 | 题号 | 导出 | ⋯）+ 唯一的 ScrollView 内容区 + 固定底栏（上一题 / 下一题）。
+    - 三张同款阅读材料卡片按 A→B→C 顺序显示，卡片内正文原文换行由 TextView 原样保留；
+    - 小题控件由 MainActivity 动态加入 questions_container（QuestionItemView）；
+    - 全页只有 scroll_content 一个滚动容器，内部不再嵌套任何滚动控件。
+    - v1.1 新增：btn_translate（打开本地词典翻译弹窗）、btn_more（PopupMenu「导入已标注数据」）；
+      5 个元素在 1080px(411dp) 宽内排布，按钮仍 48dp 高、沿用 MainToolButton 中性样式。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground"
+    android:orientation="vertical">
+
+    <!-- ================= 固定顶栏 ================= -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorSurface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/main_screen_padding"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_page_indicator"
+                style="@style/MainTopTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/main_page_indicator_placeholder"
+                tools:text="第 3 / 28 题" />
+
+            <TextView
+                android:id="@+id/tv_answered_progress"
+                style="@style/MainTopSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                tools:text="已答 2/3" />
+        </LinearLayout>
+
+        <!-- v1.1：本地词典翻译（中英互译，离线，弹窗显示结果） -->
+        <Button
+            android:id="@+id/btn_translate"
+            style="@style/MainTopBarButton"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/main_touch_min"
+            android:layout_marginStart="6dp"
+            android:text="@string/main_btn_translate" />
+
+        <Button
+            android:id="@+id/btn_jump"
+            style="@style/MainTopBarButton"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/main_touch_min"
+            android:layout_marginStart="6dp"
+            android:text="@string/main_btn_jump" />
+
+        <Button
+            android:id="@+id/btn_export"
+            style="@style/MainTopBarButton"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/main_touch_min"
+            android:layout_marginStart="6dp"
+            android:text="@string/main_btn_export" />
+
+        <!-- v1.1：更多菜单（PopupMenu 内为「导入已标注数据」）。
+             可见文本为「⋯」，contentDescription 为「更多」；minWidth 保证 48dp 点击目标。 -->
+        <Button
+            android:id="@+id/btn_more"
+            style="@style/MainTopBarButton"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/main_touch_min"
+            android:layout_marginStart="6dp"
+            android:contentDescription="@string/main_btn_more_desc"
+            android:minWidth="@dimen/main_touch_min"
+            android:text="@string/main_btn_more" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/colorDivider" />
+
+    <!-- ================= 中间可滚动内容（全页唯一 ScrollView） ================= -->
+    <ScrollView
+        android:id="@+id/scroll_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls"
+        android:scrollbarStyle="outsideOverlay"
+        android:scrollbars="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/main_screen_padding"
+            android:paddingTop="@dimen/main_screen_padding"
+            android:paddingEnd="@dimen/main_screen_padding"
+            android:paddingBottom="20dp">
+
+            <!-- 阅读材料卡片 A -->
+            <LinearLayout
+                style="@style/MainCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/card_seq"
+                    style="@style/MainCardText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="NO-1003" />
+            </LinearLayout>
+
+            <!-- 阅读材料卡片 B -->
+            <LinearLayout
+                style="@style/MainCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/main_item_gap">
+
+                <TextView
+                    android:id="@+id/card_title"
+                    style="@style/MainCardText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="TITLE-1003" />
+            </LinearLayout>
+
+            <!-- 阅读材料卡片 C -->
+            <LinearLayout
+                style="@style/MainCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/main_item_gap">
+
+                <TextView
+                    android:id="@+id/card_body"
+                    style="@style/MainCardText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="正文可能很长，且包含换行，需要原样显示。" />
+            </LinearLayout>
+
+            <!-- 阅读材料 / 小题 分隔 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="20dp"
+                android:background="@color/colorDivider" />
+
+            <TextView
+                style="@style/MainSectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="10dp"
+                android:text="@string/main_questions_section" />
+
+            <!-- 小题容器：MainActivity 动态加入 QuestionItemView -->
+            <LinearLayout
+                android:id="@+id/questions_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/colorDivider" />
+
+    <!-- ================= 固定底栏 ================= -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorSurface"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/main_screen_padding"
+        android:paddingTop="8dp"
+        android:paddingEnd="@dimen/main_screen_padding"
+        android:paddingBottom="8dp">
+
+        <Button
+            android:id="@+id/btn_prev"
+            style="@style/MainNavButton"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/main_touch_min"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:text="@string/main_btn_prev" />
+
+        <Button
+            android:id="@+id/btn_next"
+            style="@style/MainNavButton"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/main_touch_min"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:text="@string/main_btn_next" />
+    </LinearLayout>
+
+</LinearLayout>

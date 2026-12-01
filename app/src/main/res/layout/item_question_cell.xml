@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 题号网格单元格：显示 1 起始题号；背景/描边/文字色由 QuestionGridAdapter 按状态设置。
+     当前页额外显示「当前」小字标记 + 加粗描边。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/aux_cell_none"
+    android:gravity="center"
+    android:minHeight="52dp"
+    android:minWidth="48dp"
+    android:orientation="vertical"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp">
+
+    <TextView
+        android:id="@+id/tv_cell_number"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:textColor="@color/colorTextPrimary"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tv_cell_marker"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:text="@string/aux_grid_cell_current"
+        android:textColor="@color/colorTextSecondary"
+        android:textSize="9sp"
+        android:visibility="gone" />
+</LinearLayout>

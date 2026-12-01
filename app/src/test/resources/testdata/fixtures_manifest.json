@@ -1,0 +1,198 @@
+{
+  "generated_by": "tools/gen_fixtures.py",
+  "note": "Derived from tools/testdata/*.csv via the independent Python reference implementation tools/gen_expected.py. Do not hand-edit; regenerate with: python3 tools/gen_fixtures.py",
+  "source_samples": {
+    "content_input_sample.csv": "5361cbbbe0fab719afb4b88890263a3f64c92b194ad3bab4f26ef89607cce914",
+    "rule_input_sample.csv": "2aae14f188ac25bea88e303047e60456cc57d1c1cbf33f624b8d1e33b5c62178",
+    "content_output_sample.csv": "d0a846f7555d6f1c8f50957c760a54f86ec96d8a3d8d2653a727bbf25f491f75"
+  },
+  "content_parsed": {
+    "records": 28,
+    "columns_per_record": [
+      3
+    ],
+    "sha256_canonical_json": "33c9e95b6b0927adaf6b1ecabfa4919221fb9cb328fa7d19f83678429fddc504"
+  },
+  "rule_parsed": {
+    "first_record_fields": 4,
+    "questions": 3,
+    "record_sha256": "1b6ab98967040e9fba132c8358e0111118abb60426afce304f141a7e96d670b0"
+  },
+  "output_sample_mock": {
+    "note": "5-column mock data; NOT a format authority (SPEC.md 用户决策 1)",
+    "records": 28,
+    "columns_per_record": [
+      5
+    ]
+  },
+  "export_expected": {
+    "rows": 28,
+    "columns": 4,
+    "bytes": 700,
+    "sha256": "33ae605deda88935c811a21de2fc0faaef28cfa4b541653ce0a0197a56a340dc",
+    "line_ending": "CRLF after every record (including the last)",
+    "encoding": "UTF-8, no BOM, no header"
+  },
+  "answer_pattern": {
+    "pattern": [
+      1,
+      0,
+      null
+    ],
+    "rule": "value(i,j) = pattern[(i + j) % 3]  (i=0-based row, j=0-based question)",
+    "overrides": {
+      "row_9_0based_8": [
+        null,
+        null,
+        null
+      ],
+      "row_27_0based_26": [
+        1,
+        0,
+        null
+      ]
+    },
+    "answers": [
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        0,
+        null,
+        1
+      ],
+      [
+        null,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        0,
+        null,
+        1
+      ],
+      [
+        null,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        0,
+        null,
+        1
+      ],
+      [
+        null,
+        null,
+        null
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        0,
+        null,
+        1
+      ],
+      [
+        null,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        0,
+        null,
+        1
+      ],
+      [
+        null,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        0,
+        null,
+        1
+      ],
+      [
+        null,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        0,
+        null,
+        1
+      ],
+      [
+        null,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        0,
+        null,
+        1
+      ],
+      [
+        null,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        0,
+        null,
+        1
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        1,
+        0,
+        null
+      ]
+    ]
+  }
+}

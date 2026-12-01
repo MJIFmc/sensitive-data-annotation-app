@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    dev-ui-main 新增的样式 / 尺寸 / 补充中性色。
+    不改动 values/colors.xml（Lead 所有）；这里只补少量 main_ 前缀的新资源。
+    视觉规则（SPEC §6.1）：大面积中性，卡片白底 + 1dp 浅灰描边 + 圆角，
+    深灰文字；选中态用深灰底白字；不使用彩色。
+-->
+<resources>
+
+    <!-- 选中项按下时的反馈色（比 colorSelected 略浅，保持中性） -->
+    <color name="main_selected_pressed">#5A5A5A</color>
+    <!-- 框架控件（如对话框按钮）的按压高亮遮罩：中性深色 12% 透明度 -->
+    <color name="main_control_highlight">#1F424242</color>
+
+    <!-- ===== 尺寸 ===== -->
+    <dimen name="main_screen_padding">16dp</dimen>
+    <dimen name="main_card_padding_h">16dp</dimen>
+    <dimen name="main_card_padding_v">14dp</dimen>
+    <dimen name="main_card_radius">12dp</dimen>
+    <dimen name="main_button_radius">8dp</dimen>
+    <dimen name="main_item_gap">12dp</dimen>
+    <!-- 所有可点击目标的最小高度（≥48dp） -->
+    <dimen name="main_touch_min">48dp</dimen>
+    <!-- v1.1 翻译弹窗：译文滚动区固定高度，长译文在卡片内滚动，不撑爆屏幕 -->
+    <dimen name="main_translate_result_height">320dp</dimen>
+    <!-- v2.0 神经翻译进度条高度（水平、细条；进度框见 dialog_translate_progress.xml） -->
+    <dimen name="main_progress_bar_height">6dp</dimen>
+
+    <!-- ===== 通用卡片容器 =====
+         阅读材料三张卡片与小题卡片共用同一外观：白底、1dp 浅灰描边、12dp 圆角。
+         只定义外观/内边距，宽高与外边距由各布局显式给出。 -->
+    <style name="MainCard">
+        <item name="android:background">@drawable/main_card_bg</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">@dimen/main_card_padding_h</item>
+        <item name="android:paddingEnd">@dimen/main_card_padding_h</item>
+        <item name="android:paddingTop">@dimen/main_card_padding_v</item>
+        <item name="android:paddingBottom">@dimen/main_card_padding_v</item>
+    </style>
+
+    <!-- ===== 阅读材料卡片文字 =====
+         三张卡片同款、同字号同色，不区分序号/标题/正文类型。
+         正文原文里的换行必须原样保留：这里绝不设置 singleLine / maxLines / ellipsize。 -->
+    <style name="MainCardText">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/colorTextPrimary</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+        <!-- 空单元格（内容表允许空字段）时仍保留一张可见的空白卡片 -->
+        <item name="android:minHeight">24dp</item>
+        <!-- 中文断行质量、禁用西文断词 -->
+        <item name="android:breakStrategy">high_quality</item>
+        <item name="android:hyphenationFrequency">none</item>
+        <item name="android:textIsSelectable">false</item>
+    </style>
+
+    <!-- ===== 顶栏页码标题 ===== -->
+    <style name="MainTopTitle">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/colorTextPrimary</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- ===== 顶栏副标题（已答进度 tv_answered_progress） ===== -->
+    <style name="MainTopSubtitle">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/colorTextSecondary</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- ===== 通用按钮外观 =====
+         浅灰底 + 1dp 灰色描边 + 8dp 圆角；按下变深、禁用变浅（背景与文字都由 state 决定）。 -->
+    <style name="MainToolButton">
+        <item name="android:background">@drawable/main_button_bg</item>
+        <item name="android:textColor">@color/main_button_text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <!-- 关掉字体上下额外留白，中文在按钮里垂直居中更准 -->
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <!-- 关掉框架 Material 按钮自带的抬升/阴影动画，保持扁平中性 -->
+        <item name="android:elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- ===== 底栏导航按钮（上一题 / 下一题） ===== -->
+    <style name="MainNavButton" parent="@style/MainToolButton">
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- ===== v1.1 顶栏工具按钮（翻译 / 题号 / 导出 / ⋯） =====
+         顶栏需在 411dp 宽内并排 页码列 + 4 个按钮（不换行），
+         故把水平内边距从 MainToolButton 的 16dp 收紧到 12dp：
+         每个 2 字按钮约 52dp 宽、⋯ 按钮 48dp（minWidth），
+         页码列仍保有 ~155dp（「第 1 / 28 题」实测约 86dp，可容纳 3~4 位题号）。
+         高度仍为 48dp，点击目标不变。 -->
+    <style name="MainTopBarButton" parent="@style/MainToolButton">
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+
+    <!-- ===== 小题选项按钮（是 / 否） =====
+         默认是未选中外观；选中"深灰底白字"由 QuestionItemView 在运行时切换背景与文字色。 -->
+    <style name="MainOptionButton">
+        <item name="android:background">@drawable/main_button_bg</item>
+        <item name="android:textColor">@color/colorTextPrimary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <!-- 关掉字体上下额外留白，中文在按钮里垂直居中更准 -->
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- ===== 小题序号标签（小题1） ===== -->
+    <style name="MainQuestionIndex">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/colorTextSecondary</item>
+    </style>
+
+    <!-- ===== 小题题干 ===== -->
+    <style name="MainQuestionText">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/colorTextPrimary</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+        <item name="android:breakStrategy">high_quality</item>
+        <item name="android:hyphenationFrequency">none</item>
+    </style>
+
+    <!-- ===== 内容区小节标题（小题） ===== -->
+    <style name="MainSectionLabel">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/colorTextSecondary</item>
+    </style>
+
+    <!-- ================== v1.1：本地词典翻译弹窗（SPEC v1.1-R16） ==================
+         AlertDialog 以全宽、无内边距方式承载自定义 view（AOSP AlertController），
+         因此 dialog_translate.xml 自己提供内边距；以下样式全部为中性浅色，无彩色。 -->
+
+    <!-- 弹窗标题：本地翻译 · <方向>（词典直译） -->
+    <style name="MainTranslateTitle">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/colorTextPrimary</item>
+    </style>
+
+    <!-- 译文正文：深灰字、保留换行、行距舒适；白底卡片描边在布局的 ScrollView 上 -->
+    <style name="MainTranslateResult">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/colorTextPrimary</item>
+        <item name="android:lineSpacingMultiplier">1.25</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+        <item name="android:breakStrategy">high_quality</item>
+        <item name="android:hyphenationFrequency">none</item>
+    </style>
+
+    <!-- 弹窗附注：离线词库直译，仅供辅助理解 -->
+    <style name="MainTranslateNote">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/colorTextSecondary</item>
+        <item name="android:lineSpacingExtra">1dp</item>
+    </style>
+
+    <!-- ================== v2.0：神经翻译进度/取消弹窗（SPEC v2.0-R18） ==================
+         中性浅色；进度条用 colorSelected(#424242) 着色，无彩色，白平衡安全。 -->
+
+    <!-- 进度文案：模型加载 / 「正在翻译…（i / n 句）」 -->
+    <style name="MainProgressText">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/colorTextPrimary</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <!-- 进度框「取消」按钮：与既有工具按钮同款，仅水平内边距略宽一点 -->
+    <style name="MainProgressCancel" parent="@style/MainToolButton">
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+    </style>
+
+</resources>

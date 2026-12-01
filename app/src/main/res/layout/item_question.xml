@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    单道小题卡片（由 QuestionItemView 通过 LayoutInflater 填充进自身）。
+    内容：小题序号标签 + 题干（可换行）+「是」「否」两个选项（各 ≥48dp 高、等宽并排）。
+    外观：与其他卡片同款白底 + 浅灰描边 + 圆角；选项选中态由 QuestionItemView 运行时切换。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/main_item_gap"
+    android:orientation="vertical"
+    style="@style/MainCard">
+
+    <TextView
+        android:id="@+id/tv_question_index"
+        style="@style/MainQuestionIndex"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/tv_question_text"
+        style="@style/MainQuestionText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_answer_yes"
+            style="@style/MainOptionButton"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/main_touch_min"
+            android:layout_weight="1"
+            android:text="@string/main_answer_yes" />
+
+        <Button
+            android:id="@+id/btn_answer_no"
+            style="@style/MainOptionButton"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/main_touch_min"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="@string/main_answer_no" />
+    </LinearLayout>
+
+</LinearLayout>

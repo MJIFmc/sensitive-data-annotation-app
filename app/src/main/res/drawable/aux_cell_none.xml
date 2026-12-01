@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 题号格：未答（红）浅底 + 同色细描边。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/statusNoneFill" />
+    <stroke
+        android:width="1dp"
+        android:color="@color/statusNone" />
+    <corners android:radius="10dp" />
+</shape>

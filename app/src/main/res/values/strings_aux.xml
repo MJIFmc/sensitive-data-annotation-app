@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- dev-ui-aux 专属字符串：导入页与题号选择页。不得与 strings.xml 中的 app_name 冲突。 -->
+<resources>
+
+    <!-- ================= ImportActivity 导入页 ================= -->
+    <string name="aux_import_title">导入数据</string>
+    <string name="aux_import_intro">首次使用需要导入两份 CSV 表格：内容输入表格与规则输入表格。两份都导入成功后即可开始标注。</string>
+    <string name="aux_import_privacy">数据只保存在本机，应用无需存储权限，也不会联网。</string>
+    <string name="aux_import_content_title">内容输入表格</string>
+    <string name="aux_import_content_desc">每行一道大题，固定 3 列：序号、标题、正文。</string>
+    <string name="aux_import_rule_title">规则输入表格</string>
+    <string name="aux_import_rule_desc">首行 A 列占位，第 2 列起每列一个小题；第二行及以后内容会被忽略。</string>
+    <string name="aux_import_pick_content">导入内容输入表格</string>
+    <string name="aux_import_pick_rule">导入规则输入表格</string>
+    <string name="aux_import_start">开始标注</string>
+    <string name="aux_import_footer">提示：两份表格都导入成功后才能开始标注；支持 UTF-8 / UTF-16 编码的 CSV 文件。</string>
+    <string name="aux_import_status_not_imported">尚未导入</string>
+    <string name="aux_import_status_importing">正在读取：%1$s …</string>
+    <string name="aux_import_status_content_done">%1$s：已导入 %2$d 行</string>
+    <string name="aux_import_status_content_done_no_name">已导入 %1$d 行</string>
+    <string name="aux_import_status_rule_done">%1$s：已导入 %2$d 个小题（%3$d 列）</string>
+    <string name="aux_import_status_rule_done_no_name">已导入 %1$d 个小题（%2$d 列）</string>
+    <string name="aux_import_unknown_file">所选文件</string>
+    <string name="aux_import_error_read">读取文件失败：%1$s</string>
+    <string name="aux_import_error_generic">导入失败：%1$s</string>
+    <string name="aux_import_error_start">开始标注失败：%1$s</string>
+    <string name="aux_import_error_picker_missing">没有可用的文件选择器，无法选择文件。</string>
+    <string name="aux_import_error_picker">无法打开文件选择器：%1$s</string>
+    <string name="aux_import_error_unknown">未知错误</string>
+
+    <!-- ================= QuestionGridActivity 题号选择页 ================= -->
+    <string name="aux_grid_title">题号选择</string>
+    <string name="aux_grid_subtitle">点击任意题号直接跳转</string>
+    <string name="aux_grid_legend_complete">已答完</string>
+    <string name="aux_grid_legend_partial">答了未答完</string>
+    <string name="aux_grid_legend_none">未答</string>
+    <string name="aux_grid_current_hint">加粗描边为当前页</string>
+    <string name="aux_grid_empty">暂无题目数据</string>
+    <string name="aux_grid_cell_current">当前</string>
+    <string name="aux_grid_cd">第%1$d题 %2$s</string>
+
+</resources>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- dev-ui-main 负责的字符串：问卷主页 + 小题作答控件。 -->
+<resources>
+
+    <!-- ===== 问卷主页顶栏 ===== -->
+    <string name="main_page_indicator_placeholder">第 1 / 1 题</string>
+    <string name="main_btn_jump">题号</string>
+    <string name="main_btn_export">导出</string>
+
+    <!-- ===== 阅读材料与小题之间的小节标题 ===== -->
+    <string name="main_questions_section">小题</string>
+
+    <!-- ===== 问卷主页底栏 ===== -->
+    <string name="main_btn_prev">上一题</string>
+    <string name="main_btn_next">下一题</string>
+
+    <!-- ===== 小题作答控件（QuestionItemView / item_question.xml） ===== -->
+    <!-- 小题序号标签，如「小题1」，N 从 1 开始 -->
+    <string name="main_question_label_format">小题%1$d</string>
+    <string name="main_answer_yes">是</string>
+    <string name="main_answer_no">否</string>
+    <string name="main_answer_unanswered">未答</string>
+    <!-- 整题内容的无障碍/自动化描述，格式被 SPEC §6.3 钉死：
+         「小题N 答案:是」「小题N 答案:否」「小题N 答案:未答」（「小题」与 N 之间无空格，冒号为半角） -->
+    <string name="main_content_desc_format">小题%1$d 答案:%2$s</string>
+
+    <!-- ================== v1.1（SPEC「v1.1 增补契约」R16 / R17） ================== -->
+
+    <!-- ===== 顶栏：翻译 / 更多 ===== -->
+    <string name="main_btn_translate">翻译</string>
+    <!-- 更多按钮的可见文本为「⋯」；无障碍/自动化名称用下面的 main_btn_more_desc -->
+    <string name="main_btn_more">⋯</string>
+    <string name="main_btn_more_desc">更多</string>
+    <!-- 更多菜单项（MainActivity PopupMenu 使用） -->
+    <string name="main_menu_import_answers">导入已标注数据</string>
+
+    <!-- ===== 翻译弹窗（dialog_translate.xml + MainActivity） ===== -->
+    <!-- 标题格式串：%1$s = 方向标签（如「中 → 英」/「英 → 中」） -->
+    <string name="main_translate_dialog_title">本地翻译 · %1$s（词典直译）</string>
+    <string name="main_translate_note">离线词库直译，仅供辅助理解</string>
+    <string name="main_translate_close">关闭</string>
+    <string name="main_translate_copy">复制译文</string>
+    <string name="main_translate_copied">译文已复制</string>
+    <string name="main_translate_empty">当前页没有可翻译的文本</string>
+    <string name="main_translate_working">正在翻译…</string>
+    <string name="main_translate_failed">翻译失败：%1$s</string>
+    <!-- 词库加载阶段文案（供后续接入「加载中」提示或区分加载失败时使用） -->
+    <string name="main_translate_loading">正在加载本地词典…</string>
+    <string name="main_translate_load_failed">本地词典加载失败：%1$s</string>
+
+    <!-- ================== v2.0（SPEC「v2.0 增补契约」R18：离线神经翻译） ================== -->
+
+    <!-- ===== 结果弹窗标题 / 附注：神经翻译与词典直译 / 回退 ===== -->
+    <!-- 神经翻译结果：标题「本地神经翻译 · <方向>」，附注离线 opus-mt 说明 -->
+    <string name="main_translate_nmt_title">本地神经翻译 · %1$s</string>
+    <string name="main_translate_nmt_note">离线神经网络翻译（opus-mt），不联网，仅供辅助理解</string>
+    <!-- 词典直译结果（v1.1 兼容 + 回退时使用） -->
+    <string name="main_translate_dict_title">本地翻译 · %1$s（词典直译）</string>
+    <string name="main_translate_dict_note">离线词库直译，仅供辅助理解</string>
+    <!-- 回退提示：神经网络不可用 → 自动回退词典直译 -->
+    <string name="main_translate_fallback_note">神经网络翻译不可用，已回退词典直译</string>
+    <string name="main_translate_toast_fallback">神经网络翻译不可用，已回退词典直译</string>
+
+    <!-- ===== 进度 / 取消弹窗（dialog_translate_progress.xml） ===== -->
+    <!-- 模型加载阶段文案（进度框初始文案，也是 <string name="main_translate_model_loading">） -->
+    <string name="main_translate_model_loading">正在加载离线翻译模型（首次约需数秒）…</string>
+    <!-- 进度文案：%1$d = 已完成句数，%2$d = 总句数 -->
+    <string name="main_translate_progress">正在翻译…（%1$d / %2$d 句）</string>
+    <string name="main_translate_cancel">取消</string>
+    <string name="main_translate_cancelled">已取消翻译</string>
+
+</resources>

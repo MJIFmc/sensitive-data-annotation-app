@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    按钮文字颜色状态：正常深灰；禁用时用提示灰（colorTextHint），
+    让「首/末页的上一题/下一题禁用」在视觉上清晰可辨。
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:color="@color/colorTextHint" />
+    <item android:color="@color/colorTextPrimary" />
+</selector>
