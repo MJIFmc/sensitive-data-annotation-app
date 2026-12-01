@@ -58,7 +58,9 @@ python3 tools/build_translate_dict.py --download
 ./gradlew :app:testDebugUnitTest :app:assembleDebug
 ```
 
-可选：发布签名。复制 `keystore.properties.example` 为 `keystore.properties` 并填写自己的 keystore（该文件已被 `.gitignore` 忽略），然后 `./gradlew :app:assembleRelease`。
+可选：发布签名。复制 `keystore.properties.example` 为 `keystore.properties` 并填写自己的 keystore（该文件已被 `.gitignore` 忽略），然后 `./gradlew :app:assembleRelease`；未配置签名时 `assembleRelease` 产出未签名 APK（`app-release-unsigned.apk`）。
+
+> 网络提示：若 `./gradlew` 首次下载 Gradle 发行包较慢，可自行安装 Gradle 9.8 后直接运行 `gradle :app:testDebugUnitTest`，或为 `gradle/wrapper/gradle-wrapper.properties` 配置可达镜像。
 
 > 说明：本仓库不包含 ONNX 模型与生成资产（体积与许可原因），也不包含签名密钥；`local.properties` 需自行创建（`sdk.dir=<SDK 路径>`）。
 
